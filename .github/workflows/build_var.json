@@ -21,16 +21,16 @@
             "platform": "windows",
             "artifact-extension": "dll",
             "flags": "use_mingw=yes",
-            "cache-name": "win-x86_64-mingw"
+            "cache-name": "win-x86_64-mingw",
+            "skip": true
         },
         {
             "name": "Windows (x86_64, MinGW, Double Precision)",
             "os": "windows-latest",
             "platform": "windows",
             "artifact-extension": "dll",
-            "flags": "use_mingw=yes precision=double",
-            "cache-name": "win-x86_64-mingw-f64",
-            "skip": true
+            "flags": "use_mingw=yes precision=double custom_api_file=extension_api_double.json",
+            "cache-name": "win-x86_64-mingw-f64"
         },
         {
             "name": "Windows (arm64, MinGW)",
@@ -46,7 +46,8 @@
             "os": "ubuntu-22.04",
             "platform": "linux",
             "artifact-extension": "so",
-            "cache-name": "linux-x86_64"
+            "cache-name": "linux-x86_64",
+            "skip": true
         },
         {
             "name": "Ubuntu (arm64, GCC)",
@@ -62,9 +63,8 @@
             "os": "ubuntu-22.04",
             "platform": "linux",
             "artifact-extension": "so",
-            "flags": "precision=double",
-            "cache-name": "linux-x86_64-f64",
-            "skip": true
+            "flags": "precision=double custom_api_file=extension_api_double.json",
+            "cache-name": "linux-x86_64-f64"
         },
         {
             "name": "MacOS (universal)",
@@ -72,7 +72,8 @@
             "platform": "macos",
             "artifact-extension": "framework",
             "flags": "arch=universal",
-            "cache-name": "macos-universal"
+            "cache-name": "macos-universal",
+            "skip": true
         },
         {
             "name": "Android (x86_64)",
@@ -80,7 +81,8 @@
             "platform": "android",
             "artifact-extension": "so",
             "flags": "arch=x86_64",
-            "cache-name": "android-x86_64"
+            "cache-name": "android-x86_64",
+            "skip": true
         },
         {
             "name": "Android (arm64)",
@@ -88,21 +90,24 @@
             "platform": "android",
             "artifact-extension": "so",
             "flags": "arch=arm64",
-            "cache-name": "android-arm64"
+            "cache-name": "android-arm64",
+            "skip": true
         },
         {
             "name": "iOS (arm64)",
             "os": "macos-latest",
             "platform": "ios",
             "artifact-extension": "xcframework",
-            "cache-name": "ios-arm64"
+            "cache-name": "ios-arm64",
+            "skip": true
         },
         {
             "name": "Web (wasm32)",
             "os": "ubuntu-22.04",
             "platform": "web",
             "artifact-extension": "wasm",
-            "cache-name": "web-wasm32"
+            "cache-name": "web-wasm32",
+            "skip": true
         },
         {
             "name": "Web (wasm32, No Threads)",
@@ -110,7 +115,8 @@
             "platform": "web",
             "artifact-extension": "nothreads.wasm",
             "flags": "threads=no",
-            "cache-name": "web-wasm32-nothreads"
+            "cache-name": "web-wasm32-nothreads",
+            "skip": true
         }
     ]
 }

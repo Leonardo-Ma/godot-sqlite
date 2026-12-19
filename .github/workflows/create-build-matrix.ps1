@@ -6,7 +6,6 @@ $Jobs = $RawMatrix.jobs
 $DefaultSkip = if ($null -ne $RawMatrix.default_skip) { [bool]$RawMatrix.default_skip } else { $false }
 
 $Matrix = @()
-$JobNames = @()
 foreach ($job in $Jobs) {
   $Skip = if ($null -ne $job.skip) { [bool]$job.skip } else { $DefaultSkip }
   if ($Skip -eq $true) {
@@ -26,11 +25,7 @@ foreach ($job in $Jobs) {
     }
     $Matrix += $MatrixJob
   }
-  $JobNames += $MatrixJob.name
 }
 
 Write-Host (ConvertTo-JSON -InputObject $Matrix)
 Write-Output "matrix=$(ConvertTo-JSON -InputObject $Matrix -Compress)" >> $env:GITHUB_OUTPUT
-
-Write-Host (ConvertTo-JSON -InputObject $JobNames)
-Write-Output "job_names=$(ConvertTo-JSON -InputObject $JobNames -Compress)" >> $env:GITHUB_OUTPUT
